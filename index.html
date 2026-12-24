@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China University Fees: compare tuition for international students</title>
+<meta name="description" content="Compare tuition, application and hostel fees at universities in China for international students, with the official source for every figure.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>China University Fees</h1>
+  <p class="lead">Compare yearly tuition, application and hostel fees for international students at universities in China. Every figure links to the page it came from.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filters">
+    <label>Search
+      <input id="q" type="search" placeholder="University, city or program">
+    </label>
+    <label>Field
+      <select id="cat"><option value="">All fields</option></select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="tuition-asc">Tuition: low to high</option>
+        <option value="tuition-desc">Tuition: high to low</option>
+        <option value="total-asc">Full course tuition: low to high</option>
+        <option value="name">University name</option>
+      </select>
+    </label>
+    <label>Max tuition per year (RMB)
+      <input id="max" type="number" min="0" step="1000" placeholder="Any">
+    </label>
+    <label>Your rate: 1 RMB = ? INR
+      <input id="rate" type="number" min="0" step="0.01" placeholder="Type today's rate">
+    </label>
+  </section>
+
+  <p id="count" class="count" aria-live="polite"></p>
+
+  <section id="compare" class="compare" hidden aria-label="Comparison">
+    <div class="compare-head">
+      <h2>Side by side</h2>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div class="table-wrap"><table id="compare-table"></table></div>
+  </section>
+
+  <section id="list" class="cards" aria-label="Universities"></section>
+
+  <section class="notes">
+    <h2>Read before you decide</h2>
+    <ul>
+      <li>Fees are in Chinese yuan (RMB) per academic year, as each university published them. Universities change fees, so confirm with the university before you pay anything.</li>
+      <li><strong>Confirmed</strong> means the figure was read on the university's own page for the intake year shown. <strong>Check again</strong> means the page is older or gives no year.</li>
+      <li>Full course tuition is yearly tuition times the program length. It leaves out hostel, insurance, visa, travel and living costs.</li>
+      <li>Students from India planning to practise medicine at home should check the current National Medical Commission (NMC) rules on studying medicine abroad before choosing a university.</li>
+      <li>This is an independent comparison, not an official site of any university or agency.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Last checked: <span id="checked"></span>. Spotted an old figure? Open the source link and compare.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
