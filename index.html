@@ -3,69 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China University Fees: compare tuition for international students</title>
-<meta name="description" content="Compare tuition, application and hostel fees at universities in China for international students, with the official source for every figure.">
+<title>Study abroad university fees</title>
+<meta name="claude:search" content="A comparison tool for university tuition fees for international students in China, Japan, Vietnam, Finland, Norway, the United States and Germany. Filter by country, state, city, government or private university and field, convert fees to rupees, and compare up to three programs side by side. Black and white with a mint green band, every fee linked to the page it came from. Also known as a study abroad fee finder or university cost comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>China University Fees</h1>
-  <p class="lead">Compare yearly tuition, application and hostel fees for international students at universities in China. Every figure links to the page it came from.</p>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="field">
+      <p class="kicker">Study abroad fee finder</p>
+      <h1>University fees for international students, side by side</h1>
+      <p class="lead">Tuition at <b id="n-uni">33</b> universities in <b id="n-country">7</b> countries, with the official page behind every figure. Filter by country, state, city and government or private, then compare.</p>
+    </div>
+    <div class="chart-box">
+      <h2>Lowest yearly tuition by country</h2>
+      <p class="sub">In rupees at the rates below. Per year, before hostel and living costs.</p>
+      <div id="bars" class="bars" aria-label="Lowest yearly tuition by country"><p class="sub">Loading…</p></div>
+    </div>
+  </div>
 </header>
 
-<main>
-  <section class="controls" aria-label="Filters">
-    <label>Search
-      <input id="q" type="search" placeholder="University, city or program">
-    </label>
-    <label>Field
-      <select id="cat"><option value="">All fields</option></select>
-    </label>
-    <label>Sort by
-      <select id="sort">
-        <option value="tuition-asc">Tuition: low to high</option>
-        <option value="tuition-desc">Tuition: high to low</option>
-        <option value="total-asc">Full course tuition: low to high</option>
+<main class="wrap">
+  <section class="panel" aria-label="Filters">
+    <div class="controls">
+      <label>Search<input id="q" type="search" placeholder="University, city or program"></label>
+      <label>Country<select id="country"><option value="">All countries</option></select></label>
+      <label>State or province<select id="state"><option value="">All</option></select></label>
+      <label>City<select id="city"><option value="">All</option></select></label>
+      <label>Ownership<select id="type">
+        <option value="">Government and private</option>
+        <option value="Public">Government (public)</option>
+        <option value="Private">Private</option>
+      </select></label>
+      <label id="gov-wrap" hidden>Government type<select id="gov"><option value="">All government types</option></select></label>
+      <label id="priv-wrap" hidden>Private type<select id="priv"><option value="">All private types</option></select></label>
+      <label>Field<select id="field"><option value="">All fields</option></select></label>
+      <label>Level<select id="level"><option value="">All levels</option></select></label>
+      <label>Max per year (₹)<input id="max" type="number" min="0" step="50000" inputmode="numeric" placeholder="Any"></label>
+      <label>Sort<select id="sort">
+        <option value="low">Yearly fee: low to high</option>
+        <option value="high">Yearly fee: high to low</option>
         <option value="name">University name</option>
-      </select>
-    </label>
-    <label>Max tuition per year (RMB)
-      <input id="max" type="number" min="0" step="1000" placeholder="Any">
-    </label>
-    <label>Your rate: 1 RMB = ? INR
-      <input id="rate" type="number" min="0" step="0.01" placeholder="Type today's rate">
-    </label>
-  </section>
-
-  <p id="count" class="count" aria-live="polite"></p>
-
-  <section id="compare" class="compare" hidden aria-label="Comparison">
-    <div class="compare-head">
-      <h2>Side by side</h2>
-      <button id="clear" type="button">Clear</button>
+        <option value="country">Country</option>
+      </select></label>
+      <label class="check"><input id="confirmed" type="checkbox"> Only figures confirmed for a stated year</label>
     </div>
-    <div class="table-wrap"><table id="compare-table"></table></div>
+    <div class="row-between">
+      <p id="count" class="count" aria-live="polite"></p>
+      <button id="reset" type="button">Clear filters</button>
+    </div>
   </section>
 
-  <section id="list" class="cards" aria-label="Universities"></section>
+  <section id="compare" class="panel compare" hidden aria-label="Comparison">
+    <div class="row-between"><h2>Side by side</h2><button id="clear" type="button">Clear compare</button></div>
+    <div class="scroll"><table id="ctable"></table></div>
+  </section>
 
-  <section class="notes">
+  <section id="list" class="cards" aria-label="Programs"></section>
+
+  <section class="panel rates">
+    <details>
+      <summary>Exchange rates used for rupees</summary>
+      <p class="sub">Rates from BankBazaar's currency page, updated 24 Dec 2026. Change any rate and every rupee figure updates.</p>
+      <div id="rates" class="rate-grid"></div>
+    </details>
+  </section>
+
+  <section class="panel notes">
     <h2>Read before you decide</h2>
     <ul>
-      <li>Fees are in Chinese yuan (RMB) per academic year, as each university published them. Universities change fees, so confirm with the university before you pay anything.</li>
-      <li><strong>Confirmed</strong> means the figure was read on the university's own page for the intake year shown. <strong>Check again</strong> means the page is older or gives no year.</li>
-      <li>Full course tuition is yearly tuition times the program length. It leaves out hostel, insurance, visa, travel and living costs.</li>
-      <li>Students from India planning to practise medicine at home should check the current National Medical Commission (NMC) rules on studying medicine abroad before choosing a university.</li>
-      <li>This is an independent comparison, not an official site of any university or agency.</li>
+      <li>Fees are shown in the currency each university publishes, as tuition only. Hostel, insurance, visa, travel and living costs are extra unless a note says so.</li>
+      <li>The rupee yearly figure is worked out from the published fee: semester fees are doubled, and whole-course fees are divided by the course length.</li>
+      <li><b>Confirmed</b> means the figure was read on the university's own page for the year shown. <b>Check again</b> means the page is older or names no year.</li>
+      <li>Government or private type is general information about each university; confirm it with the university if it matters to your decision.</li>
+      <li>Students from India planning to practise medicine at home should check the current National Medical Commission rules on studying medicine abroad.</li>
+      <li>This is an independent comparison, not an official site of any university or agency. Confirm fees with the university before paying.</li>
     </ul>
   </section>
 </main>
 
-<footer>
-  <p>Last checked: <span id="checked"></span>. Spotted an old figure? Open the source link and compare.</p>
-</footer>
+<footer class="wrap foot"><p>Fees last checked <span id="checked"></span>. Every card links to its source page.</p></footer>
 
-<script src="data.js"></script>
 <script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

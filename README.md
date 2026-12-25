@@ -1,74 +1,49 @@
-# China University Fees
+# Study Abroad University Fees
 
-A simple, static website where students can look up and compare what universities in China charge international students: yearly tuition, full course tuition, application fee and hostel cost. Every figure links to the page it was taken from, with the date it was checked.
+A static website where students can look up and compare what universities charge international students, with the source page and date behind every figure. It started as a China fees comparison and now covers 33 universities (51 programs) in 7 countries.
 
-## What's in it
+## Features
+
+- Filters: search, country, state or province, city, government (public) or private, government type (for example National, Provincial / municipal, State university), private type, field, level, maximum yearly fee in rupees, and "only confirmed figures"
+- Fees shown in each university's own currency, plus a rupee figure per year using editable exchange rates (defaults from BankBazaar, 24 Dec 2026)
+- Side-by-side compare of up to 3 programs
+- "Lowest yearly tuition by country" bar chart; tap a bar to filter to that country
+- Each card shows whether the figure is **Confirmed** for a stated year or needs a **Check again**
+
+## Coverage
+
+| Country | Universities | Names |
+| --- | --- | --- |
+| China | 12 | Capital Medical University, Fudan University, Nanjing Medical University, Peking University, Shanghai Jiao Tong University School of Medicine, Sichuan University, Tongji University, Tsinghua University, University of Nottingham Ningbo China, Xi'an Jiaotong University, Xi'an Jiaotong-Liverpool University, Xiamen University |
+| Finland | 2 | Aalto University, University of Helsinki |
+| Germany | 3 | Constructor University, Heidelberg University, Technical University of Munich |
+| Japan | 4 | Kyoto University, Osaka Metropolitan University, Ritsumeikan Asia Pacific University (APU), University of Tokyo |
+| Norway | 3 | NTNU (Norwegian University of Science and Technology), University of Bergen, University of Oslo |
+| United States | 5 | Arizona State University, Harvard University (Harvard College), Massachusetts Institute of Technology (MIT), Stanford University, University of California, Berkeley |
+| Vietnam | 4 | RMIT University Vietnam, Ton Duc Thang University, Vietnam National University, Hanoi (International School), VinUniversity |
+
+## Files
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page: search, field filter, sort, max tuition, RMB to INR rate, side-by-side compare (up to 3) |
-| `data.js` | All university data, one entry per program, with source link, date checked and status |
-| `app.js` | Filtering, sorting, the compare table and INR conversion |
-| `style.css` | Styling; works on phones |
+| `index.html` | The page |
+| `app.js` | Filters, sorting, compare table, rupee conversion, chart |
+| `style.css` | Styling, light and dark, works on phones |
+| `universities.json` | All the data, one program per line, with source link, date checked and status |
+| `make_data.py` | The script that writes `universities.json`; edit it and run `python3 make_data.py universities.json` |
 
-No build step, no framework, no server code.
+No build step and no framework. Because the page loads `universities.json` with `fetch`, open it through a web server (for example `python3 -m http.server`) rather than double-clicking the file.
 
-## Universities covered (10 programs at 8 universities)
+## Data fields
 
-All fees are in RMB per academic year, read on 24 Dec 2026.
+`name, country, state, city, type (Public or Private), govCategory, privCategory, program, field, level, years, period (year, semester or course), currency, tuition, tuitionMax, applicationFee, intake, notes, source, sourceName, checked, status (confirmed or check)`
 
-| University | Program | Tuition / year | Intake year on source | Status |
-| --- | --- | --- | --- | --- |
-| Fudan University | MBBS (English) | 75,000 | 2026 | Confirmed |
-| Shanghai Jiao Tong University School of Medicine | MBBS (English) | 75,000 | 2026 | Confirmed |
-| Capital Medical University | Clinical Medicine (English) | 50,000 | 2026 | Confirmed |
-| Tongji University | MBBS (English) | 45,000 | 2024 | Check again |
-| Sichuan University | Clinical Medicine (MBBS) | 45,000 | Not stated | Check again |
-| Sichuan University | Science and engineering | 22,000 | Not stated | Check again |
-| Sichuan University | Humanities, economics and management | 17,500 | Not stated | Check again |
-| Xi'an Jiaotong University | MBBS (English) | 40,000 | 2026 | Confirmed |
-| Xiamen University | MBBS (English) | 38,000 | 2026 | Confirmed |
-| Nanjing Medical University | MBBS (English) | 34,000 | 2026 | Confirmed |
-
-**Confirmed** means the figure was read on the university's own page for the intake year shown. **Check again** means the source page is older or gives no year. Sources are listed in `data.js` and on each card.
-
-## Run it locally
-
-Open `index.html` in any browser. That's it.
+Only add figures read on a source page, and keep the source and date with them. The rupee yearly figure doubles semester fees and divides whole-course fees by the course length.
 
 ## Put it online
 
-Any static host works. Two easy options:
-
-- **GitHub Pages:** in the repository, go to Settings > Pages, choose "Deploy from a branch", pick `main` and `/ (root)`. Note that on a free GitHub plan, Pages needs the repository to be public.
-- **Netlify Drop:** drag the folder onto https://app.netlify.com/drop.
-
-## Add or update a university
-
-Add an entry to `data.js` with these fields:
-
-```js
-{
-  name: "University name",
-  city: "City",
-  program: "MBBS (English-taught)",
-  category: "Medicine",          // used by the Field filter
-  years: 6,                      // null if the source doesn't say
-  intake: "2026",                // intake year the source covers
-  tuition: 40000,                // RMB per year
-  applicationFee: 600,           // null if not stated
-  housing: 8000,                 // RMB per year, null if not stated
-  housingNote: "What the source says about hostels",
-  notes: "Anything else from the source",
-  source: "https://...",         // the page you read
-  sourceName: "Short name of that page",
-  checked: "2026-12-24",         // date you read it
-  status: "confirmed"            // or "check"
-}
-```
-
-Only add figures you read on a source page, and keep the source and date with them.
+Any static host works: GitHub Pages (Settings > Pages, branch `main`, root folder; on a free plan the repo must be public) or Netlify Drop.
 
 ## Disclaimer
 
-This is an independent comparison, not an official site of any university or agency. Fees change; confirm with the university before paying.
+An independent comparison, not an official site of any university or agency. Government or private type is general information. Fees change; confirm with the university before paying.
